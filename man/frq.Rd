@@ -17,7 +17,8 @@ frq(
   out = c("txt", "viewer", "browser"),
   title = NULL,
   encoding = "UTF-8",
-  file = NULL
+  file = NULL,
+  coerce.numeric = TRUE
 )
 }
 \arguments{
@@ -37,8 +38,9 @@ categories are not sorted by frequency. Use \code{"asc"} or
 \code{"desc"} for sorting categories ascending or descending order.}
 
 \item{weights}{Bare name, or name as string, of a variable in \code{x}
-that indicates the vector of weights, which will be applied to weight all
-observations. Default is \code{NULL}, so no weights are used.}
+that indicates the vector of weights. Observations with a missing weight
+are excluded. An observation with a missing value and a known weight
+contributes to the missing-value category. The default is \code{NULL}.}
 
 \item{auto.grp}{Numeric value, indicating the minimum amount of unique
 values in a variable, at which automatic grouping into smaller  units
@@ -84,6 +86,10 @@ when \code{out} is not \code{"txt"}.}
 
 \item{file}{Destination file, if the output should be saved as file.
 Only used when \code{out} is not \code{"txt"}.}
+
+\item{coerce.numeric}{Logical. Set to \code{FALSE} to keep character values such
+as \code{"01"} in the frequency table. The default converts numeric-looking
+values to numbers. Numeric summaries use the numeric representation.}
 }
 \value{
 A list of data frames with values, value labels, frequencies, raw, valid and
@@ -109,6 +115,9 @@ The \dots-argument not only accepts variable names or expressions
       categorical variables (factors) or character vectors. In this case,
       values are coerced into numeric vector to calculate the summary
       statistics.
+      \cr \cr
+      To print tables in markdown or HTML format, use \code{print_md()} or
+      \code{print_html()}.
 }
 \examples{
 # simple vector
